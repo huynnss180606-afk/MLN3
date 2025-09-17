@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CaféConnect – Demo nhanh</title>
+  <meta name="description" content="Trang web siêu nhẹ, mở nhanh trên mọi trình duyệt hiện đại như Chrome, Edge, Firefox, Safari." />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' x='8' font-size='48'%3E%E2%98%95%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{--bg:#f8fafc;--fg:#0f172a;--muted:#475569;--card:#ffffff;--line:#e2e8f0;--brand:#0f172a}
+    @media (prefers-color-scheme: dark){:root{--bg:#0b1220;--fg:#e5e7eb;--muted:#9aa4b2;--card:#0f172a;--line:#1e293b;--brand:#e5e7eb}}
+    *{box-sizing:border-box}html,body{height:100%}
+    body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+    .container{max-width:1100px;margin:auto;padding:0 16px}
+    header{position:sticky;top:0;background:color-mix(in srgb, var(--card) 80%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:700}
+    .logo{width:36px;height:36px;border-radius:12px;background:var(--brand);color:var(--card);display:grid;place-items:center}
+    .links a{color:var(--muted);text-decoration:none;margin-left:16px}
+    .links a:hover{color:var(--fg)}
+    .hero{padding:48px 0;display:grid;gap:28px}
+    .title{font-weight:900;font-size:clamp(28px,4vw,44px);line-height:1.15}
+    .lead{color:var(--muted)}
+    .search{display:flex;gap:8px;flex-wrap:wrap}
+    .input{flex:1 min(280px);min-width:240px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);color:var(--fg)}
+    .btn{border:0;border-radius:14px;background:var(--brand);color:var(--card);padding:10px 16px;cursor:pointer}
+    .btn:active{transform:translateY(1px)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+    .card{border:1px solid var(--line);background:var(--card);border-radius:16px;overflow:hidden}
+    .thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#e2e8f0,transparent)}
+    .card-body{padding:10px 12px}
+    .meta{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px}
+    section{padding:28px 0}
+    .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .tile{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px}
+    .foot{border-top:1px solid var(--line);text-align:center;padding:22px;color:var(--muted);font-size:14px}
+    /* small helper */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="brand"><div class="logo">☕</div><span>CaféConnect</span></div>
+    <nav class="links" aria-label="Chuyển hướng">
+      <a href="#features">Tính năng</a>
+      <a href="#how">Cách dùng</a>
+      <a href="#contact">Liên hệ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1 class="title">Web siêu nhẹ – mở nhanh trên Chrome, Edge, Firefox, Safari</h1>
+    <p class="lead">Không framework, không build step. Chỉ một file <strong>HTML + CSS + JS</strong> tĩnh. Dễ deploy lên GitHub Pages/Netlify/Vercel.
+    </p>
+    <form class="search" id="searchForm">
+      <label class="sr-only" for="q">Tìm quán</label>
+      <input id="q" class="input" placeholder="Ví dụ: Thao Dien, laptop-friendly, matcha…" />
+      <button class="btn" type="submit">Tìm</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="cafelist">
+    <h2 id="cafelist" class="sr-only">Danh sách quán</h2>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="features" aria-labelledby="feat">
+    <h2 id="feat">Tại sao nhanh?</h2>
+    <div class="grid3">
+      <div class="tile"><strong>1 file duy nhất</strong><br/>Giảm số request, tải xong là dùng ngay.</div>
+      <div class="tile"><strong>Không font ngoài</strong><br/>Dùng system font để render tức thì.</div>
+      <div class="tile"><strong>Tương thích rộng</strong><br/>Hoạt động từ Chrome 60+, Edge, Firefox 60+, Safari 12+.</div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="howtouse">
+    <h2 id="howtouse">Cách dùng</h2>
+    <ol>
+      <li>Mở file <code>index.html</code> này trên bất kỳ trình duyệt nào.</li>
+      <li>Gõ từ khóa để lọc danh sách mẫu.</li>
+      <li>Thay dữ liệu mẫu bằng JSON thật hoặc gọi API của bạn.</li>
+    </ol>
+  </section>
+
+  <section id="contact" aria-labelledby="contactus">
+    <h2 id="contactus">Liên hệ</h2>
+    <p>Muốn mình gắn bản đồ, đăng nhập, hay CMS? Hãy nói yêu cầu, mình sẽ mở rộng ngay trong file này.</p>
+  </section>
+</main>
+
+<footer class="foot">© <span id="year"></span> CaféConnect • Siêu nhẹ, siêu nhanh</footer>
+
+<script>
+  // Dữ liệu mẫu (có thể thay bằng fetch('/api/cafes'))
+  const data = [
+    {name: 'Lam Kafe', area: 'Thủ Đức', rating: 4.6, tags:['wifi','sockets']},
+    {name: 'Okkio Thảo Điền', area: 'Thảo Điền', rating: 4.7, tags:['calm','matcha']},
+    {name: 'The Workshop', area: 'Q1', rating: 4.5, tags:['roastery','view']},
+    {name: 'Snob Coffee', area: 'Bình Thạnh', rating: 4.4, tags:['quiet','cheap']},
+    {name: "L'usine Đồng Khởi", area: 'Q1', rating: 4.5, tags:['brunch','design']},
+    {name: 'Yoko Café', area: 'Q3', rating: 4.3, tags:['music','night']},
+  ];
+
+  const cardsEl = document.getElementById('cards');
+  const q = document.getElementById('q');
+  const form = document.getElementById('searchForm');
+  const year = document.getElementById('year');
+  year.textContent = new Date().getFullYear();
+
+  function render(list){
+    cardsEl.innerHTML = '';
+    list.forEach(c => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="thumb" role="img" aria-label="Ảnh minh họa"></div>
+        <div class="card-body">
+          <h3 style="margin:0 0 4px;font-size:16px;font-weight:700">${c.name}</h3>
+          <div class="meta">
+            <span>📍 ${c.area}</span>
+            <span>• ⭐ ${c.rating}</span>
+          </div>
+          <div class="meta" style="margin-top:6px">${c.tags.map(t=>'#'+t).join(' ')}</div>
+        </div>`;
+      cardsEl.appendChild(card);
+    });
+  }
+
+  function filter(keyword){
+    const k = keyword.trim().toLowerCase();
+    if(!k) return data;
+    return data.filter(c => (
+      c.name.toLowerCase().includes(k) ||
+      c.area.toLowerCase().includes(k) ||
+      c.tags.some(t => t.toLowerCase().includes(k))
+    ));
+  }
+
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    render(filter(q.value));
+  });
+
+  // render lần đầu
+  render(data);
+</script>
+</body>
+</html>
